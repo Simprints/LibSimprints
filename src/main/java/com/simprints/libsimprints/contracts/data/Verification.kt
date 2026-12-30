@@ -32,7 +32,7 @@ data class Verification(
         fun fromJson(jsonString: String): Verification? = fromJsonString(jsonString) { json ->
             val guid = json.getString(KEY_GUID)
             val confidence = json.getDouble(KEY_CONFIDENCE).toFloat()
-            val band = json.getString(KEY_CONFIDENCE_BAND).let { ConfidenceBand.valueOf(it) }
+            val band = json.getString(KEY_CONFIDENCE_BAND).let { ConfidenceBand.fromName(it) }
 
             // Success flag is only provided if threshold is enabled in project configuration
             val isSuccess = if (!json.isNull(KEY_IS_SUCCESS)) {

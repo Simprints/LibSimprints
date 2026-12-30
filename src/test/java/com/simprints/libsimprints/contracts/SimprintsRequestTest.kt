@@ -21,6 +21,7 @@ class SimprintsRequestTest {
             ).toIntent()
 
         assertEquals(Constants.SIMPRINTS_ENROL_INTENT, intent.action)
+        assertEquals("com.simprints.id", intent.`package`)
         assertEquals("project-id", intent.getStringExtra(Constants.SIMPRINTS_PROJECT_ID))
         assertEquals("user-id", intent.getStringExtra(Constants.SIMPRINTS_USER_ID))
         assertEquals("module-id", intent.getStringExtra(Constants.SIMPRINTS_MODULE_ID))
@@ -38,6 +39,7 @@ class SimprintsRequestTest {
             ).toIntent()
 
         assertEquals(Constants.SIMPRINTS_IDENTIFY_INTENT, intent.action)
+        assertEquals("com.simprints.id", intent.`package`)
         assertEquals("project-id", intent.getStringExtra(Constants.SIMPRINTS_PROJECT_ID))
         assertEquals("user-id", intent.getStringExtra(Constants.SIMPRINTS_USER_ID))
         assertEquals("module-id", intent.getStringExtra(Constants.SIMPRINTS_MODULE_ID))
@@ -56,6 +58,7 @@ class SimprintsRequestTest {
             ).toIntent()
 
         assertEquals(Constants.SIMPRINTS_VERIFY_INTENT, intent.action)
+        assertEquals("com.simprints.id", intent.`package`)
         assertEquals("project-id", intent.getStringExtra(Constants.SIMPRINTS_PROJECT_ID))
         assertEquals("user-id", intent.getStringExtra(Constants.SIMPRINTS_USER_ID))
         assertEquals("module-id", intent.getStringExtra(Constants.SIMPRINTS_MODULE_ID))
@@ -75,6 +78,7 @@ class SimprintsRequestTest {
             ).toIntent()
 
         assertEquals(Constants.SIMPRINTS_CONFIRM_IDENTITY_INTENT, intent.action)
+        assertEquals("com.simprints.id", intent.`package`)
         assertEquals("project-id", intent.getStringExtra(Constants.SIMPRINTS_PROJECT_ID))
         assertEquals("user-id", intent.getStringExtra(Constants.SIMPRINTS_USER_ID))
         assertEquals("session-id", intent.getStringExtra(Constants.SIMPRINTS_SESSION_ID))
@@ -94,6 +98,7 @@ class SimprintsRequestTest {
             ).toIntent()
 
         assertEquals(Constants.SIMPRINTS_ENROL_LAST_BIOMETRICS_INTENT, intent.action)
+        assertEquals("com.simprints.id", intent.`package`)
         assertEquals("project-id", intent.getStringExtra(Constants.SIMPRINTS_PROJECT_ID))
         assertEquals("user-id", intent.getStringExtra(Constants.SIMPRINTS_USER_ID))
         assertEquals("module-id", intent.getStringExtra(Constants.SIMPRINTS_MODULE_ID))
@@ -111,6 +116,7 @@ class SimprintsRequestTest {
             ).toIntent()
 
         assertEquals(Constants.SIMPRINTS_ENROL_INTENT, intent.action)
+        assertEquals("com.simprints.id", intent.`package`)
         assertEquals("project-id", intent.getStringExtra(Constants.SIMPRINTS_PROJECT_ID))
         assertEquals("user-id", intent.getStringExtra(Constants.SIMPRINTS_USER_ID))
         assertEquals("module-id", intent.getStringExtra(Constants.SIMPRINTS_MODULE_ID))

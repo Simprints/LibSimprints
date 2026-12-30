@@ -29,7 +29,7 @@ data class Verification @JvmOverloads constructor(
         val CREATOR = object : Creator<Verification> {
             override fun createFromParcel(parcel: Parcel): Verification? {
                 val confidence = parcel.readInt()
-                val tier = Tier.entries[parcel.readInt()]
+                val tier = Tier.fromOrdinal(parcel.readInt())
                 val guid = parcel.readString().orEmpty()
 
                 return Verification(confidence, tier, guid)

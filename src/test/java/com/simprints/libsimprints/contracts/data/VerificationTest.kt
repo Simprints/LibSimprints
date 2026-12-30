@@ -22,4 +22,13 @@ class VerificationTest {
 
         Assert.assertEquals(expected, actual)
     }
+
+    @Test
+    fun `unknown confidence band falls back to none`() {
+        val actual = Verification.fromJson(
+            """{"guid":"case-id","confidence":42,"confidenceBand":"UNKNOWN","isSuccess":true}""",
+        )
+
+        Assert.assertEquals(Verification("case-id", 42f, ConfidenceBand.NONE, true), actual)
+    }
 }
