@@ -36,7 +36,7 @@ data class Identification(
             override fun createFromParcel(parcel: Parcel): Identification? {
                 val guid = parcel.readString().orEmpty()
                 val confidence = parcel.readInt()
-                val tier = Tier.entries[parcel.readInt()]
+                val tier = Tier.fromOrdinal(parcel.readInt())
 
                 return Identification(guid, confidence, tier)
             }

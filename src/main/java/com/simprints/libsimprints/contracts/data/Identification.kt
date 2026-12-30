@@ -44,7 +44,7 @@ data class Identification(
         fun fromJson(jsonString: String): List<Identification>? = fromJsonArrayString(jsonString) { json ->
             val guid = json.getString(KEY_GUID)
             val confidence = json.getDouble(KEY_CONFIDENCE).toFloat()
-            val band = json.getString(KEY_CONFIDENCE_BAND).let { ConfidenceBand.valueOf(it) }
+            val band = json.getString(KEY_CONFIDENCE_BAND).let { ConfidenceBand.fromName(it) }
 
             val isLinkedToCredential = json
                 .takeUnless { it.isNull(KEY_IS_LINKED_TO_CREDENTIAL) }

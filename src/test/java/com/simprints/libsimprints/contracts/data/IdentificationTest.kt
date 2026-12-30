@@ -22,4 +22,22 @@ class IdentificationTest {
 
         assertEquals(expected, actual)
     }
+
+    @Test
+    fun `unknown confidence band falls back to none and keeps other results`() {
+        val actual = Identification.fromJson(
+            """[
+                {"guid":"case1","confidence":99,"confidenceBand":"UNKNOWN"},
+                {"guid":"case2","confidence":70,"confidenceBand":"MEDIUM"}
+            ]""",
+        )
+
+        assertEquals(
+            listOf(
+                Identification("case1", 99f, ConfidenceBand.NONE),
+                Identification("case2", 70f, ConfidenceBand.MEDIUM),
+            ),
+            actual,
+        )
+    }
 }

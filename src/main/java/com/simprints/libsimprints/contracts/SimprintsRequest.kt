@@ -44,7 +44,7 @@ sealed class SimprintsRequest {
         val moduleId: String,
         val metadata: Metadata? = null,
     ) : SimprintsRequest() {
-        override fun toIntent() = Intent(Constants.SIMPRINTS_ENROL_INTENT)
+        override fun toIntent() = createBaseIntent(Constants.SIMPRINTS_ENROL_INTENT)
             .appendAuthFields(projectId, userId)
             .appendRequestMetaInformation()
             .putExtra(Constants.SIMPRINTS_MODULE_ID, moduleId)
@@ -69,7 +69,7 @@ sealed class SimprintsRequest {
         val moduleId: String,
         val metadata: Metadata? = null,
     ) : SimprintsRequest() {
-        override fun toIntent() = Intent(Constants.SIMPRINTS_IDENTIFY_INTENT)
+        override fun toIntent() = createBaseIntent(Constants.SIMPRINTS_IDENTIFY_INTENT)
             .appendAuthFields(projectId, userId)
             .appendRequestMetaInformation()
             .putExtra(Constants.SIMPRINTS_MODULE_ID, moduleId)
@@ -96,7 +96,7 @@ sealed class SimprintsRequest {
         val verifyId: String,
         val metadata: Metadata? = null,
     ) : SimprintsRequest() {
-        override fun toIntent() = Intent(Constants.SIMPRINTS_VERIFY_INTENT)
+        override fun toIntent() = createBaseIntent(Constants.SIMPRINTS_VERIFY_INTENT)
             .appendAuthFields(projectId, userId)
             .appendRequestMetaInformation()
             .putExtra(Constants.SIMPRINTS_MODULE_ID, moduleId)
@@ -122,7 +122,7 @@ sealed class SimprintsRequest {
         val selectedGuid: String,
         val metadata: Metadata? = null,
     ) : SimprintsRequest() {
-        override fun toIntent() = Intent(Constants.SIMPRINTS_CONFIRM_IDENTITY_INTENT)
+        override fun toIntent() = createBaseIntent(Constants.SIMPRINTS_CONFIRM_IDENTITY_INTENT)
             .appendAuthFields(projectId, userId)
             .appendRequestMetaInformation()
             .putExtra(Constants.SIMPRINTS_SESSION_ID, sessionId)
@@ -150,13 +150,16 @@ sealed class SimprintsRequest {
         val sessionId: String,
         val metadata: Metadata? = null,
     ) : SimprintsRequest() {
-        override fun toIntent() = Intent(Constants.SIMPRINTS_ENROL_LAST_BIOMETRICS_INTENT)
+        override fun toIntent() = createBaseIntent(Constants.SIMPRINTS_ENROL_LAST_BIOMETRICS_INTENT)
             .appendAuthFields(projectId, userId)
             .appendRequestMetaInformation()
             .putExtra(Constants.SIMPRINTS_MODULE_ID, moduleId)
             .putExtra(Constants.SIMPRINTS_SESSION_ID, sessionId)
             .appendOptionalMetadata(metadata)
     }
+
+    protected fun createBaseIntent(action: String): Intent = Intent(action)
+        .setPackage(Constants.SIMPRINTS_PACKAGE_NAME)
 
     protected fun Intent.appendAuthFields(
         projectId: String,

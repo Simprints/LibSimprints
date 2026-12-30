@@ -7,4 +7,12 @@ enum class Tier {
     TIER_3,
     TIER_4,
     TIER_5,
+    ;
+
+    internal companion object {
+        /**
+         * Falls back to the lowest tier for unknown ordinals.
+         */
+        fun fromOrdinal(ordinal: Int): Tier = entries.getOrElse(ordinal) { TIER_5 }
+    }
 }

@@ -1,5 +1,6 @@
 package com.simprints.libsimprints
 
+import android.os.Parcel
 import androidx.core.os.bundleOf
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
@@ -35,6 +36,20 @@ class IdentificationTest {
 
         for (i in descendingOrder.indices) {
             assertEquals(descendingOrder[i], sortedList[i])
+        }
+    }
+
+    @Test
+    fun `unknown tier ordinal falls back to the lowest tier`() {
+        listOf(-1, Tier.entries.size).forEach { ordinal ->
+            val parcel = Parcel.obtain()
+            parcel.writeString("case-id")
+            parcel.writeInt(99)
+            parcel.writeInt(ordinal)
+            parcel.setDataPosition(0)
+
+            assertEquals(Identification("case-id", 99, Tier.TIER_5), Identification.CREATOR.createFromParcel(parcel))
+            parcel.recycle()
         }
     }
 }

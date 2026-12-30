@@ -4,6 +4,9 @@ import android.app.Activity
 
 @SuppressWarnings("unused", "WeakerAccess")
 object Constants {
+    // Application ID of Simprints ID, all requests are addressed to it
+    const val SIMPRINTS_PACKAGE_NAME = "com.simprints.id"
+
     // Intents
     const val SIMPRINTS_ENROL_INTENT = "com.simprints.id.REGISTER"
     const val SIMPRINTS_IDENTIFY_INTENT = "com.simprints.id.IDENTIFY"

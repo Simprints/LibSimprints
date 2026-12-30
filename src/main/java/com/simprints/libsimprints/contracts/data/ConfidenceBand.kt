@@ -14,4 +14,12 @@ enum class ConfidenceBand {
     MEDIUM,
     LOW,
     NONE,
+    ;
+
+    internal companion object {
+        /**
+         * Falls back to [NONE] for unknown names, e.g. if Simprints ID is newer than the library.
+         */
+        fun fromName(name: String): ConfidenceBand = entries.firstOrNull { it.name == name } ?: NONE
+    }
 }

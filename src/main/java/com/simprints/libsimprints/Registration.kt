@@ -60,10 +60,16 @@ data class Registration @JvmOverloads constructor(
 
                 val templates = mutableMapOf<FingerIdentifier, ByteArray>()
                 for (i in 0 until nbOfTemplates) {
-                    val fingerId = FingerIdentifier.entries[parcel.readInt()]
-                    val fingerTemplate = ByteArray(parcel.readInt())
-                    parcel.readByteArray(fingerTemplate)
-                    templates[fingerId] = fingerTemplate
+                    // Template count comes from the parcel, so it could be larger than the actual data
+                    if (parcel.dataAvail() <= 0) break
+
+                    val fingerId = FingerIdentifier.entries.getOrNull(parcel.readInt())
+                    val templateSize = parcel.readInt()
+                    val fingerTemplate = parcel.createByteArray()
+
+                    // Position of the next template is not known if the sizes do not match
+                    if (fingerTemplate == null || fingerTemplate.size != templateSize) break
+                    if (fingerId != null) templates[fingerId] = fingerTemplate
                 }
                 return Registration(guid, templates)
             }

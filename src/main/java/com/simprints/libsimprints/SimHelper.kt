@@ -115,6 +115,7 @@ data class SimHelper(
         .appendOptionalMetadata(metadata)
 
     private fun createBaseIntent(action: String) = Intent(action)
+        .setPackage(Constants.SIMPRINTS_PACKAGE_NAME)
         .putExtra(Constants.SIMPRINTS_PROJECT_ID, projectId)
         .putExtra(Constants.SIMPRINTS_USER_ID, userId)
 
